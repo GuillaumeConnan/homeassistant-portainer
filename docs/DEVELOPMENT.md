@@ -33,7 +33,7 @@ used by the tests: pytest, pytest-asyncio, and pytest-cov. HTTP requests are moc
 with the standard library's `unittest.mock`.
 
 For code quality tools, install tox separately with
-`python -m pip install "tox>=4.67.1"` and use `tox -e lint`, `tox -e security`,
+`python -m pip install "tox==4.67.21"` and use `tox -e lint`, `tox -e security`,
 or `tox -e format`. Each environment installs its own tools. Pipenv users can
 alternatively use `pipenv install --dev`; the Pipfile mirrors the same
 runtime and test dependencies.

@@ -8,7 +8,7 @@ from typing import Any
 import voluptuous as vol
 import homeassistant.helpers.config_validation as cv
 
-from homeassistant.config_entries import CONN_CLASS_LOCAL_POLL, ConfigFlow, OptionsFlow
+from homeassistant.config_entries import ConfigFlow, OptionsFlow
 from homeassistant.const import (
     CONF_API_KEY,
     CONF_HOST,
@@ -70,7 +70,6 @@ class PortainerConfigFlow(ConfigFlow, domain=DOMAIN):
     """PortainerConfigFlow class."""
 
     VERSION = 1
-    CONNECTION_CLASS = CONN_CLASS_LOCAL_POLL
 
     async def async_step_import(
         self, user_input: dict[str, Any] | None = None

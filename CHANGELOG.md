@@ -12,8 +12,16 @@ them into a dated version section.
 
 ## [Unreleased]
 
+### Changed
+
+- Update and pin test dependencies and CI actions, and configure weekly grouped
+  Dependabot updates for Python dependencies and GitHub Actions. The minimum
+  supported Home Assistant version remains unchanged.
+
 ### Fixed
 
+- Remove a deprecated connection class from the configuration flow to avoid a
+  Home Assistant warning and preserve compatibility with its future removal.
 - Stop refreshes and new API requests when unloading the integration, and close
   the HTTP session after running requests finish. Late request failures during
   shutdown are logged at debug level and do not trigger reauthentication;

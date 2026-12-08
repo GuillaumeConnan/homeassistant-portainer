@@ -4,9 +4,9 @@ url = "https://pypi.org/simple"
 verify_ssl = true
 
 [dev-packages]
-pytest = ">=9.1.1"
-pytest-asyncio = ">=1.4.0"
-pytest-cov = ">=7.1.0"
+pytest = "==9.2.0"
+pytest-asyncio = "==1.5.0"
+pytest-cov = "==7.1.0"
 
 [packages]
 homeassistant = ">=2026.9.0"
