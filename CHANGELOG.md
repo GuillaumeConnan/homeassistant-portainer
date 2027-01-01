@@ -12,6 +12,8 @@ them into a dated version section.
 
 ## [Unreleased]
 
+## [2.1.0] - 2027-01-01
+
 ### Changed
 
 - Require Home Assistant 2026.11.0 or newer for this release.
