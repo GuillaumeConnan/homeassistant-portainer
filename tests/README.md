@@ -60,7 +60,7 @@ Requires Python 3.14.2 or newer. Install with
 `python -m pip install -r requirements-test.txt`.
 
 Test dependencies include pytest, pytest-asyncio, pytest-cov, and Home Assistant
-2026.9.0 or newer (via `requirements.txt`). HTTP calls are mocked with
+2026.11.0 or newer (via `requirements.txt`). HTTP calls are mocked with
 `unittest.mock`; no additional HTTP mocking or snapshot plugins are needed.
 Code quality tools are installed separately by tox or CI.
 

@@ -10,6 +10,7 @@ on:
       - '.github/generate_releasenotes.py'
       - 'CHANGELOG.md'
       - 'requirements*.txt'
+      - 'hacs.json'
       - 'Pipfile'
       - 'pytest.ini'
       - 'tox.ini'
@@ -23,6 +24,7 @@ on:
       - '.github/generate_releasenotes.py'
       - 'CHANGELOG.md'
       - 'requirements*.txt'
+      - 'hacs.json'
       - 'Pipfile'
       - 'pytest.ini'
       - 'tox.ini'
@@ -48,7 +50,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        homeassistant: ['homeassistant==2026.9.0', 'homeassistant>=2026.9.0']
+        homeassistant: ['homeassistant==2026.11.0', 'homeassistant>=2026.11.0']
     steps:
       - name: Check out code from GitHub
         uses: "actions/checkout@v7.0.1"

@@ -1,17 +1,17 @@
-name: HACS Action
+name: Marketplace validation
 
 on:
   push:
   pull_request:
 
 jobs:
-  hacs:
-    name: HACS Action
+  marketplace:
+    name: Marketplace validation
     runs-on: "ubuntu-latest"
     steps:
       - uses: "actions/checkout@v7.0.1"
-      - name: HACS Action
+      - name: Marketplace validation
         uses: "hacs/action@main"
         with:
-          category: "integration"
+          category: integration
           ignore: "brands"

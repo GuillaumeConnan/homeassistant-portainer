@@ -282,7 +282,8 @@ When reporting issues, please include:
 ### Community Support
 
 - **GitHub Issues**: [Report bugs and feature requests](https://github.com/GuillaumeConnan/homeassistant-portainer/issues)
-- **HACS**: Check for integration updates in HACS
+- **Marketplace**: Check for integration updates in Marketplace on Home
+  Assistant 2026.11 or newer
 
 ## Best Practices
 
