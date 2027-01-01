@@ -197,7 +197,9 @@ The setup and options selection forms fetch `/api/stacks` only once per form and
 ### API Rate Limiting
 - **Serialized Requests**: The session lock serializes API calls
 - **Connection Pooling**: Reuse HTTP connections when possible
-- **Timeout Management**: 10-second timeout per request
+- **Timeout Management**: 10 seconds for ordinary requests; 60 seconds for
+  stack and container actions, including container recreation. A long action
+  can delay other requests because the session is shared and locked.
 
 ### Memory Management
 - **Data Structures**: Efficient dictionary-based storage

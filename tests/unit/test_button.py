@@ -202,6 +202,7 @@ class TestPortainerButtons:
             "endpoints/1/docker/containers/abc123def456/start",
             "POST",
             {},
+            60,
         )
         mock_coordinator.async_request_refresh.assert_called_once()
 
@@ -225,6 +226,7 @@ class TestPortainerButtons:
             "endpoints/1/docker/containers/abc123def456/stop",
             "POST",
             {},
+            60,
         )
 
     @pytest.mark.asyncio
@@ -247,6 +249,7 @@ class TestPortainerButtons:
             "endpoints/1/docker/containers/abc123def456/restart",
             "POST",
             {},
+            60,
         )
 
     @pytest.mark.asyncio
@@ -269,6 +272,7 @@ class TestPortainerButtons:
             "endpoints/1/docker/containers/abc123def456/kill",
             "POST",
             {},
+            60,
         )
 
     @pytest.mark.asyncio
@@ -401,6 +405,7 @@ class TestPortainerButtons:
             "stacks/1/start?endpointId=1",
             "POST",
             {},
+            60,
         )
         mock_coordinator.async_request_refresh.assert_called_once()
 
@@ -424,6 +429,7 @@ class TestPortainerButtons:
             "stacks/1/stop?endpointId=1",
             "POST",
             {},
+            60,
         )
 
     @pytest.mark.asyncio
