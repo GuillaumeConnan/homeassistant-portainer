@@ -14,11 +14,18 @@ them into a dated version section.
 
 ### Changed
 
+- Require Home Assistant 2026.11.0 or newer for this release.
+- Document installation and upstream replacement through the Home Assistant
+  Marketplace.
+- Add Marketplace category and local network connectivity metadata.
 - Allow 60 seconds for stack and container actions while keeping the 10-second
   timeout for ordinary API requests.
 - Update and pin test dependencies and CI actions, and configure weekly grouped
-  Dependabot updates for Python dependencies and GitHub Actions. The minimum
-  supported Home Assistant version remains unchanged.
+  Dependabot updates for Python dependencies and GitHub Actions.
+
+### Migration notes
+
+- Upgrade Home Assistant to 2026.11.0 or newer before installing this release.
 
 ### Fixed
 

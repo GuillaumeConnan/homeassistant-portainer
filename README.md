@@ -2,7 +2,7 @@
 (based on the work of [@tomaae](https://github.com/tomaae/homeassistant-portainer) and [@cbrosius](https://github.com/cbrosius/homeassistant-portainer))
 
 ![GitHub release (latest by date)](https://img.shields.io/github/v/release/GuillaumeConnan/homeassistant-portainer?style=plastic)
-[![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=plastic)](https://github.com/hacs/integration)
+[![Marketplace](https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg?style=plastic)](https://www.home-assistant.io/integrations/marketplace/)
 ![Project Stage](https://img.shields.io/badge/project%20stage-development-yellow.svg?style=plastic)
 ![GitHub all releases](https://img.shields.io/github/downloads/GuillaumeConnan/homeassistant-portainer/total?style=plastic)
 
@@ -178,42 +178,42 @@ As an alternative, you can use the UI to perform this action.
 
 
 # Install integration
-Install this fork through the Home Assistant Community Store
-([HACS](https://hacs.xyz/)) as a custom repository; it is not in the default catalog.
-Home Assistant **2026.9.0 or newer** and a working HACS installation are required.
+The integration requires Home Assistant **2026.11.0 or newer**. This fork is not
+in the default catalog, so add it as a custom repository.
 
-**A published release is required:** this repository's HACS configuration installs
-the `portainer.zip` release asset and hides the default branch. Before installing,
-check that a [release](https://github.com/GuillaumeConnan/homeassistant-portainer/releases)
-has finished building and includes that asset. A tag alone or a draft release is
-not enough.
+**A published release is required:** this repository installs the
+`portainer.zip` release asset. Before installing, check that a
+[release](https://github.com/GuillaumeConnan/homeassistant-portainer/releases)
+has finished building and includes that asset. A tag alone or a draft release
+is not enough.
 
-1. Open **HACS** in Home Assistant.
-2. Open the top-right three-dots menu and select **Custom repositories**.
-3. Enter `https://github.com/GuillaumeConnan/homeassistant-portainer`, choose
-   **Integration** as the type, then click **Add**.
-4. Search for **Portainer**, open the repository belonging to
-   **GuillaumeConnan/homeassistant-portainer**, and download the published version.
-5. Restart Home Assistant, then go to **Settings > Devices & services >
-   Add integration > Portainer**.
+## Marketplace
 
-After restarting, you can proceed with getting your access token and setting up the integration.
+1. Open **Settings > Marketplace** and accept the warning if prompted.
+2. Select **Add from link** and connect GitHub when prompted. A GitHub connection
+   is also needed to receive updates for this custom repository.
+3. Enter `https://github.com/GuillaumeConnan/homeassistant-portainer` and select
+   **Add**. If prompted for a type, choose **Integration**.
+4. Open the repository and select **Install**. Follow any restart prompt, then
+   add **Portainer** under **Settings > Devices & services**.
+
+Once installed, you can get your access token and set up the integration.
 
 ## Replacing an upstream installation
 
-Create a Home Assistant backup before switching. This fork and the upstream
-integration both install into `custom_components/portainer`; do not let HACS
-manage both repositories at once.
+Create a Home Assistant backup before switching. This fork and the upstream integration
+both install into `custom_components/portainer` and cannot be managed side by side.
 
-Remove the upstream repository from HACS, then add and download this fork as
-described above **before restarting Home Assistant**. Removing the old HACS
-download may remove its integration files; the fork must replace them before the
-restart. Do not delete the existing Portainer entry in **Settings > Devices &
-services**: it holds your configuration and resource selections. After restarting,
-check that the entry loads and the expected devices and entities remain available.
+On **Marketplace**, another installed repository with the same domain prevents
+installation of this fork. Uninstall the upstream repository before installing
+this fork. Marketplace does not uninstall a configured integration without
+removing its setup: choosing **Delete and uninstall** deletes its devices and
+entities as well. Be prepared to configure Portainer again and restore the
+backup if needed; retaining the existing setup during this switch has not been
+verified.
 
-For subsequent updates, download the new version in HACS and restart Home
-Assistant. The release procedure for maintainers is documented in
+For subsequent updates, install the new version through Marketplace and
+restart Home Assistant. The release procedure for maintainers is documented in
 [Development: Release Process](docs/DEVELOPMENT.md#release-process).
 
 ## Get portainer access token

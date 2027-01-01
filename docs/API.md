@@ -306,8 +306,8 @@ This will show:
 - **Compatible**: Docker API v1.43+
 
 ### Home Assistant Compatibility
-- **Minimum Version**: 2026.9.0
-- **Python Version**: 3.11+
+- **Minimum Version**: 2026.11.0
+- **Python Version**: 3.14.2+
 - **Dependencies**: None (pure Python implementation)
 
 ## Future API Enhancements

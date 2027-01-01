@@ -14,7 +14,7 @@ is required.
 
 ## Prerequisites
 
-- **Python 3.14.2 or newer**: required by Home Assistant 2026.9.0.
+- **Python 3.14.2 or newer**: required by Home Assistant 2026.11.0.
 - **Linux**: use Linux directly, WSL, or a Linux container to run Home Assistant.
 - **Git** and an editor of your choice.
 
@@ -38,11 +38,11 @@ or `tox -e format`. Each environment installs its own tools. Pipenv users can
 alternatively use `pipenv install --dev`; the Pipfile mirrors the same
 runtime and test dependencies.
 
-CI runs Python 3.14 and tests both Home Assistant 2026.9.0 and the latest compatible
+CI runs Python 3.14 and tests both Home Assistant 2026.11.0 and the latest compatible
 release. To check the minimum locally:
 
 ```bash
-python -m pip install -r requirements-test.txt "homeassistant==2026.9.0"
+python -m pip install -r requirements-test.txt "homeassistant==2026.11.0"
 python -m pytest
 ```
 
@@ -466,7 +466,7 @@ def sample_container_data():
 - [ ] Documentation updated
 - [ ] Version bumped in manifest.json
 - [ ] Changelog consolidated into a unique dated release section
-- [ ] CI (including hassfest) and HACS Action pass on the release commit
+- [ ] CI (including hassfest) and Marketplace validation pass on the release commit
 
 ### Release Steps
 
@@ -510,7 +510,7 @@ fork's manifest for its first release. Preparing notes does not publish a releas
 4. **Merge the preparation PR and wait for checks on master**
 
    Confirm that the merged commit contains the dated changelog section and the
-   intended manifest version. Wait for **CI** and **HACS Action** to pass on that
+   intended manifest version. Wait for **CI** and **Marketplace validation** to pass on that
    commit. Publish from `master`, not from the preparation branch.
 
 5. **Create and publish the GitHub release**
@@ -556,13 +556,13 @@ fork's manifest for its first release. Preparing notes does not publish a releas
    failure does not unpublish the GitHub release or delete existing assets.
    Prepare and preview the notes before publishing.
 
-7. **Verify installation through HACS**
+7. **Verify installation through Marketplace**
 
    Follow the [custom-repository installation instructions](../README.md#install-integration)
-   on a backed-up Home Assistant instance running 2026.9.0 or newer. Confirm HACS
-   offers the published version, restart Home Assistant, then check setup,
-   resource selection and entity states. If replacing upstream, retain the
-   existing Home Assistant integration entry.
+   on a backed-up Home Assistant instance running 2026.11 or newer. Confirm the
+   Marketplace offers the published version, restart Home Assistant, then check
+   setup, resource selection and entity states. When replacing upstream, follow
+   the warnings in the README.
 
    To correct published notes, update the changelog for a future release rather
    than moving an existing tag. Manual edits to the GitHub release body are not
@@ -574,13 +574,12 @@ fork's manifest for its first release. Preparing notes does not publish a releas
   changelog section must be fixed in a new commit and published under a new version
   tag; rerunning against the same unchanged tag cannot fix its contents. For a
   transient upload failure, rerun the failed job without moving the tag.
-- **HACS has no installable version:** confirm the release is published, not a
-  draft, and that `portainer.zip` was uploaded successfully. This repository uses
-  `zip_release: true` and `hide_default_branch: true`, so HACS cannot fall back to
-  installing `master`. A prerelease may require enabling beta versions in HACS.
-- **The installed code is unexpected:** check that HACS tracks this fork rather
-  than upstream, inspect the installed `custom_components/portainer/manifest.json`
-  version, and restart Home Assistant after downloading the release.
+- **Marketplace has no installable version:** check that GitHub is connected, the
+  release is published and `portainer.zip` was uploaded.
+- **The installed code is unexpected:** check that Marketplace tracks
+  this fork rather than upstream, inspect the installed
+  `custom_components/portainer/manifest.json` version, and restart Home Assistant
+  after downloading the release.
 
 Use a new version tag for every changed release. Do not move a published tag or
 assume a deployment problem is caused by an Actions cache.
