@@ -328,6 +328,7 @@ class TestPortainerServices:
                 "endpoints/1/docker/containers/abc123def456/start",
                 "POST",
                 {},
+                60,
             )
             mock_coordinator.async_request_refresh.assert_called_once()
 
@@ -383,6 +384,7 @@ class TestPortainerServices:
                 "endpoints/1/docker/containers/test123456789/stop",
                 "POST",
                 {},
+                60,
             )
 
     @pytest.mark.asyncio
@@ -471,11 +473,17 @@ class TestPortainerServices:
             assert mock_hass.async_add_executor_job.call_count == 2
             # Check that the first call was to get stack data
             first_call = mock_hass.async_add_executor_job.call_args_list[0]
-            assert "stacks/1" in first_call[0][1]  # URL contains stacks/1
+            assert first_call.args == (
+                mock_coordinator.api.query,
+                "stacks/1",
+                "GET",
+                {},
+            )
             # Check that the second call was to perform the action
             second_call = mock_hass.async_add_executor_job.call_args_list[1]
             assert "stacks/1/start" in second_call[0][1]  # URL contains stacks/1/start
             assert second_call[0][2] == "POST"  # Method is POST
+            assert second_call.args[4] == 60
             mock_coordinator.async_request_refresh.assert_called_once()
 
     @pytest.mark.asyncio
@@ -1045,6 +1053,7 @@ class TestPortainerServices:
                     f"endpoints/1/docker/containers/abc123def456/{action}",
                     "POST",
                     {},
+                    60,
                 )
                 mock_hass.async_add_executor_job.reset_mock()
 
@@ -1098,6 +1107,7 @@ class TestPortainerServices:
                     f"stacks/1/{action}?endpointId=1",
                     "POST",
                     {},
+                    60,
                 )
                 mock_hass.async_add_executor_job.reset_mock()
 
@@ -1206,6 +1216,7 @@ class TestPortainerServices:
                 "endpoints/1/docker/containers/abc123def456",
                 "DELETE",
                 {"force": "false", "v": "false"},
+                60,
             )
 
             # Device should now be removed (fixed behavior)
@@ -1310,6 +1321,7 @@ class TestPortainerServices:
                 "endpoints/1/docker/containers/xyz789abc123",
                 "DELETE",
                 {"force": "true", "v": "true"},
+                60,
             )
 
             # Device should now be removed (fixed behavior)
@@ -1375,6 +1387,7 @@ class TestPortainerServices:
                     "endpoints/1/docker/containers/abc123def456",
                     "DELETE",
                     {"force": "false", "v": "false"},
+                    60,
                 )
 
                 # Verify device was removed from device registry
@@ -1703,7 +1716,10 @@ class TestPortainerServices:
 
                 # Verify API call was made
                 mock_coordinator.api.query.assert_called_with(
-                    f"endpoints/1/docker/containers/abc123def456/{action}", "POST", {}
+                    f"endpoints/1/docker/containers/abc123def456/{action}",
+                    "POST",
+                    {},
+                    60,
                 )
 
                 # Device should NOT be removed for non-remove actions

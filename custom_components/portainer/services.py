@@ -19,6 +19,8 @@ if TYPE_CHECKING:
 
 _LOGGER = logging.getLogger(__name__)
 
+ACTION_TIMEOUT = 60
+
 SERVICE_PERFORM_CONTAINER_ACTION = "perform_container_action"
 SERVICE_PERFORM_STACK_ACTION = "perform_stack_action"
 SERVICE_RECREATE_CONTAINER = "recreate_container"
@@ -36,9 +38,14 @@ async def async_execute_action(
 ) -> list[dict[str, Any]] | dict[str, Any] | None:
     """Report API failures consistently, including successful empty responses."""
     try:
-        result = await hass.async_add_executor_job(
-            api.query, service_path, method, params
-        )
+        if method == "GET":
+            result = await hass.async_add_executor_job(
+                api.query, service_path, method, params
+            )
+        else:
+            result = await hass.async_add_executor_job(
+                api.query, service_path, method, params, ACTION_TIMEOUT
+            )
     except Exception as error:
         raise HomeAssistantError(f"Portainer action failed: {error}") from error
     if api.error:
